@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sn0w sidel0ader</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <meta name="theme-color" content="#07090E" />
+  <style>
+    :root {
+      --bg: #07090E;
+      --panel: #0E131E;
+      --snow: #F8FAFC;
+      --muted: rgba(248, 250, 252, 0.65);
+      --crimson: #DC2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #111827 0%, var(--bg) 70%);
+      color: var(--snow);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 24px;
+    }
+    .card {
+      width: min(540px, 100%);
+      background: var(--panel);
+      border: 1px solid rgba(220, 38, 38, 0.7);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+    .logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 16px;
+      border: 1px solid rgba(248, 250, 252, 0.25);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--crimson);
+      letter-spacing: 1.4px;
+      margin-bottom: 22px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: none;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-secondary {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(248, 250, 252, 0.25);
+      background: transparent;
+      color: var(--snow);
+      font-family: inherit;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .steps {
+      margin-top: 22px;
+      text-align: left;
+      background: #090D16;
+      border: 1px solid rgba(248, 250, 252, 0.14);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .steps strong { color: var(--snow); }
+    .status {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="icon-192.png" alt="sn0w sidel0ader icon" />
+    <h1>sn0w sidel0ader</h1>
+    <div class="badge"><span class="dot"></span>QUEST 3S LIBRARY SHORTCUT</div>
+
+    <a id="launchBtn" class="btn" href="intent://launch#Intent;scheme=sn0wsidel0ader;package=com.sn0w.sideloader;end">
+      LAUNCH sn0w sidel0ader
+    </a>
+    <a class="btn-secondary" href="sn0wsidel0ader://launch">Direct Scheme Fallback</a>
+
+    <div id="status" class="status">READY // TAP ABOVE IF NOT AUTO-OPENED</div>
+
+    <div id="setupGuide" class="steps">
+      <strong>Pin to Quest Main Library (One-Time):</strong><br />
+      1. Tap the <strong>⋮ three-dot menu</strong> in the top-right of Meta Quest Browser.<br />
+      2. Select <strong>Add shortcut to library</strong>.<br />
+      3. Confirm <strong>Add</strong> — the tile will appear beside your regular Quest games.
+    </div>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || params.get('from') === 'library';
+    const launchUrl = 'intent://launch#Intent;scheme=sn0wsidel0ader;package=com.sn0w.sideloader;end';
+
+    if (isStandalone) {
+      document.getElementById('setupGuide').style.display = 'none';
+      document.getElementById('status').textContent = 'DISPATCHING // OPENING NATIVE APK...';
+      setTimeout(() => {
+        window.location.href = launchUrl;
+      }, 150);
+    }
+  </script>
+</body>
+</html>
