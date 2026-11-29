@@ -37,14 +37,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-    </application>
-</manifest>
-
-<intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
 
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -54,3 +46,6 @@
                     android:host="launch"
                     android:scheme="sn0wsidel0ader" />
             </intent-filter>
+        </activity>
+    </application>
+</manifest>
